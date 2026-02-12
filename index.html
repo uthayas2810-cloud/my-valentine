@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uthaya ❤️ Sathya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body{
+ margin:0;
+ font-family:'Poppins',sans-serif;
+ min-height:100vh;
+ background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),url("bg.jpg") center/cover no-repeat;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#f5e6c8;
+ text-align:center;
+ overflow-x:hidden;
+ transition:1s ease;
+}
+
+.container{
+ max-width:720px;
+ padding:40px;
+ background:rgba(0,0,0,0.55);
+ border-radius:20px;
+ backdrop-filter:blur(6px);
+ animation:fadeIn 2s ease;
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ color:#d4af37;
+ font-size:42px;
+}
+
+#timer{
+ margin:15px 0;
+ color:#d4af37;
+ font-size:18px;
+}
+
+.photo img{
+ width:230px;
+ border-radius:20px;
+ box-shadow:0 0 25px rgba(212,175,55,.6);
+ margin-top:15px;
+}
+
+button{
+ margin-top:20px;
+ padding:12px 28px;
+ border:none;
+ border-radius:30px;
+ background:#d4af37;
+ color:#000;
+ cursor:pointer;
+ font-weight:600;
+ transition:.3s;
+}
+
+button:hover{
+ background:#fff;
+}
+
+.hidden{
+ display:none;
+ margin-top:20px;
+ animation:fadeIn 2s ease;
+}
+
+.confetti{
+ position:fixed;
+ width:8px;
+ height:8px;
+ background:gold;
+ top:-10px;
+ animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(100vh) rotate(360deg);}
+}
+
+@keyframes fadeIn{
+ from{opacity:0; transform:translateY(15px);}
+ to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Uthaya ❤️ Sathya</h1>
+
+<p>
+21 April 2020 — our forever started 💕<br><br>
+Nee vandha apram dhaan,
+life full meaning kidaichadhu 💛
+</p>
+
+<div id="timer"></div>
+
+<div class="photo">
+<img src="sathya.jpg">
+</div>
+
+<button onclick="openLetter()">Open My Heart 💌</button>
+
+<div id="secret" class="hidden">
+<p>
+Sathya…  
+Indha love temporary illa.  
+Namma story long-term contract 😌  
+No expiry. No cancellation. Only forever.  
+
+I choose you — every day. 💖
+</p>
+
+<button onclick="shareLove()">Share Our Love 📲</button>
+</div>
+
+</div>
+
+<script>
+
+// Love Timer
+const loveDate = new Date("2020-04-21");
+function updateTimer(){
+ const now = new Date();
+ const diff = now - loveDate;
+ const days = Math.floor(diff/(1000*60*60*24));
+ const years = Math.floor(days/365);
+ const rem = days%365;
+ document.getElementById("timer").innerHTML =
+ "Together Since 💕<br>"+years+" Years "+rem+" Days";
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+// Open Letter
+function openLetter(){
+ document.getElementById("secret").style.display="block";
+ launchConfetti();
+}
+
+// Confetti
+function launchConfetti(){
+ for(let i=0;i<80;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=Math.random()>0.5?"#d4af37":"#fff";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),3000);
+ }
+}
+
+// WhatsApp Share
+function shareLove(){
+ const url = window.location.href;
+ window.open("https://wa.me/?text="+encodeURIComponent("This is our love story 💖 "+url));
+}
+
+</script>
+
+</body>
+</html>
